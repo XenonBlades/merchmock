@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Rajdhani', 'Arial Black', sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #050505;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050505;
+  color: #f7f7f7;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(255, 30, 45, 0.8);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff1e2d, #6e0710);
+  border-radius: 999px;
+}
+
+.grid-mask {
+  background-image:
+    linear-gradient(rgba(255, 30, 45, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 30, 45, 0.08) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+}
+
+.glass-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, rgba(28, 29, 36, 0.72), rgba(8, 8, 11, 0.84));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: transparent;
+}
+
+.clip-slant {
+  clip-path: polygon(9% 0, 100% 0, 91% 100%, 0% 100%);
+}
+
+.player-mask {
+  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
